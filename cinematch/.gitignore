@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+
+# Dataset asli MovieLens tidak disebarkan ulang, lihat README
+data/ratings.csv
+data/movies.csv

@@ -1,0 +1,14 @@
+[theme]
+base = "dark"
+primaryColor = "#B87BA6"
+backgroundColor = "#141115"
+secondaryBackgroundColor = "#211C23"
+textColor = "#F3EEF2"
+borderColor = "#453A47"
+baseRadius = "large"
+baseFontSize = 15
+blueBackgroundColor = "#3a2b37"
+blueTextColor = "#f0d9e8"
+
+[browser]
+gatherUsageStats = false
