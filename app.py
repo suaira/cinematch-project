@@ -14,7 +14,7 @@ from algorithms.matrix import (
     EPS, determinan, kali_matriks, kali_skalar, tambah_matriks, transpose, ukuran,
 )
 from algorithms.recommendation import (
-    kesesuaian_genre, popularitas, prediksi_rating, preferensi_genre, skor_akhir,
+    NILAI_NETRAL, kesesuaian_genre, popularitas, prediksi_rating, preferensi_genre, skor_akhir,
 )
 from algorithms.similarity import kemiripan_pengguna, matriks_kemiripan
 from gaya import chip, judul_kartu, judul_rekomendasi, pasang_gaya, sampul
@@ -188,6 +188,7 @@ with tab_hitung:
     st.info("Untuk percobaan: perubahan di bagian ini ikut mengubah hasil di tab \"Cari film\".")
     st.write("Bobot w dicari dari tiga film acuan yang skornya sudah ditentukan. "
              "Tiap film menjadi satu persamaan, lalu diselesaikan sebagai SPL A·w = b.")
+    st.caption("Film acuan dan skornya adalah contoh buatan (asumsi), bukan dari dataset.")
     st.selectbox("Contoh kasus", list(CONTOH), key="contoh", on_change=isi_contoh)
     with st.expander("Ubah angka film acuan"):
         for kolom, teks in zip(st.columns([1, 2, 2, 2, 2]), ["", *KRITERIA, "Skor yang diinginkan"]):
@@ -268,11 +269,8 @@ with tab_cari:
                 continue  # penilainya terlalu sedikit, prediksinya belum bisa dipercaya
             p = prediksi_rating(R_pakai, u, f, mirip)
             if p is not None:
-                x2 = kesesuaian_genre(pref, G[f])
-                if x2 is None:  # semua genrenya baru: pakai rata-rata rating pengguna
-                    x2 = sum(dirating) / len(dirating)
                 calon.append(f)
-                F.append([p, x2, x3[f]])
+                F.append([p, kesesuaian_genre(pref, G[f]), x3[f]])
     skor = skor_akhir(F, w) if w is not None and calon else []
     urutan = sorted(range(len(skor)), key=lambda i: skor[i], reverse=True)
 
@@ -382,15 +380,15 @@ with wadah_skor:
                   [g for g, x in zip(genre, pref) if x is not None], ["Rata-rata"])
             for i in [pilih]:
                 f, x2 = calon[i], F[i][1]
-                ada = [(g, p) for g, p, punya in zip(genre, pref, G[f]) if punya and p is not None]
-                lewat = [g for g, p, punya in zip(genre, pref, G[f]) if punya and p is None]
-                if ada:
-                    teks = " + ".join(f"{p:.2f} ({g})" for g, p in ada)
-                    st.markdown(f"**{film[f]}** = ({teks}) / {len(ada)} = **{x2:.3f}**")
+                milik = [(g, p) for g, p, punya in zip(genre, pref, G[f]) if punya]
+                baru = [g for g, p in milik if p is None]
+                if milik:
+                    teks = " + ".join(f"{NILAI_NETRAL if p is None else p:.2f} ({g})" for g, p in milik)
+                    st.markdown(f"**{film[f]}** = ({teks}) / {len(milik)} = **{x2:.3f}**")
                 else:
-                    st.markdown(f"**{film[f]}** = rata-rata semua rating = **{x2:.3f}**")
-                if lewat:
-                    st.caption(f"Tidak dihitung karena belum pernah dinilai: {', '.join(lewat)}")
+                    st.markdown(f"**{film[f]}** tanpa genre, jadi diberi nilai netral = **{x2:.3f}**")
+                if baru:
+                    st.caption(f"Belum pernah dinilai, jadi diberi nilai netral {NILAI_NETRAL}: {', '.join(baru)}")
         with st.expander("Langkah 4: x₃, popularitas"):
             st.write("Jumlah orang yang menilai film itu di MovieLens, diubah ke skala 5.")
             for f in [calon[pilih]]:

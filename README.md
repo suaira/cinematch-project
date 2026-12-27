@@ -3,7 +3,7 @@
 Sistem rekomendasi film sederhana berbasis aljabar matriks.
 Proyek akhir mata kuliah Aljabar Matriks, Teknologi Informasi, Politeknik Caltex Riau (Alternatif Proyek 1).
 
-**Disusun oleh:** Zulfika Madinatul Ilmi, NIM: _(isi NIM)_, kelas 2 TI A
+**Disusun oleh:** Rafif Ihsan (NIM 2555301162) dan Zulfika Madinatul Ilmi (NIM 2555301210), kelas 2 TI A
 
 ## Cara menjalankan
 
@@ -16,7 +16,7 @@ python -m streamlit run app.py
 
 Aplikasi terbuka di `http://localhost:8501`. Jika diminta email, tekan Enter.
 
-Menjalankan pengujian (harus muncul 14 baris COCOK):
+Menjalankan pengujian (harus muncul 19 baris COCOK):
 
 ```
 python uji_matriks.py
@@ -53,7 +53,7 @@ Skor setiap film yang belum dirating pengguna:
 | Kriteria | Arti | Bobot bawaan |
 |---|---|---|
 | x₁ | Prediksi rating dari pengguna lain, dibobot cosine similarity | 0,5 |
-| x₂ | Kesesuaian genre: rata-rata rating pengguna pada genre film itu | 0,3 |
+| x₂ | Kesesuaian genre: rata-rata rating pengguna pada genre film itu (genre yang belum pernah dirating = 2,5) | 0,3 |
 | x₃ | Popularitas: 5 × jumlah penilai / jumlah penilai terbanyak | 0,2 |
 
 Bobot dicari dengan menyelesaikan SPL A·w = b memakai eliminasi Gauss-Jordan.
@@ -104,7 +104,7 @@ Pilih di tab **Cara menghitung**, bagian "Contoh kasus":
 - Popularitas ikut menentukan skor, sehingga film terkenal lebih sering muncul.
 - Film acuan dan skor pada SPL adalah contoh, sehingga bobotnya merupakan asumsi.
 - Semua rating bernilai positif, sehingga cosine similarity antar pengguna cenderung tinggi.
-- Genre yang belum pernah dirating pengguna tidak ikut dihitung.
+- Genre yang belum pernah dirating pengguna diberi nilai netral 2,5. Angka ini asumsi (setengah dari 5).
 
 ## Sumber data
 

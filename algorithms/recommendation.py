@@ -5,6 +5,8 @@ x1 = prediksi rating, x2 = kesesuaian genre, x3 = popularitas.
 from algorithms.matrix import kali_matriks
 from algorithms.similarity import kemiripan_pengguna
 
+NILAI_NETRAL = 2.5  # asumsi: setengah dari 5, untuk genre yang belum pernah dirating
+
 
 def prediksi_rating(R, u, f, kemiripan=None):
     """Prediksi rating pengguna u untuk film f: rata-rata berbobot kemiripan.
@@ -38,9 +40,12 @@ def preferensi_genre(r, G):
 
 
 def kesesuaian_genre(preferensi, genre_film):
-    """Rata-rata preferensi pengguna pada genre milik film. None jika tidak ada datanya."""
-    cocok = [p for p, g in zip(preferensi, genre_film) if g and p is not None]
-    return sum(cocok) / len(cocok) if cocok else None
+    """Rata-rata preferensi pengguna pada genre milik film.
+
+    Genre yang belum pernah dirating bernilai netral, begitu juga film tanpa genre.
+    """
+    cocok = [NILAI_NETRAL if p is None else p for p, g in zip(preferensi, genre_film) if g]
+    return sum(cocok) / len(cocok) if cocok else NILAI_NETRAL
 
 
 def popularitas(jumlah_penilai):

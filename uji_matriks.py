@@ -3,7 +3,9 @@ import csv
 
 from algorithms.gauss_jordan import selesaikan_spl
 from algorithms.matrix import determinan, kali_matriks, ukuran
-from algorithms.recommendation import prediksi_rating, skor_akhir
+from algorithms.recommendation import (
+    kesesuaian_genre, popularitas, prediksi_rating, preferensi_genre, skor_akhir,
+)
 from algorithms.similarity import cosine_similarity
 
 
@@ -38,6 +40,22 @@ cek("Skor F.w", skor_akhir([[4, 3, 5]], w)[0], 3.9)
 cek("Kasus batas, det = 0", selesaikan_spl([[1, 2], [2, 4]], [3, 6])[0], "tak hingga banyak solusi")
 cek("Kasus batas, det = 0", selesaikan_spl([[1, 2], [2, 4]], [3, 7])[0], "tidak ada solusi")
 cek("Tanpa film yang sama", cosine_similarity([5, None], [None, 4]), None)
+
+# Kecocokan genre dan skor akhir U1 (genre yang belum pernah dirating = 2.5)
+with open("data/film_kecil.csv", encoding="utf-8") as file:
+    info = list(csv.DictReader(file))
+daftar = [x["genres"].split("|") for x in info]
+genre = sorted({g for d in daftar for g in d})
+G = [[1 if g in d else 0 for g in genre] for d in daftar]
+pref = preferensi_genre(R[0], G)
+x3 = popularitas([int(x["jumlah_penilai"]) for x in info])
+for nama, manual_x2, manual_skor in [("Shrek", 2.6667, 3.317), ("LOTR 1", 2.75, 3.190),
+                                     ("Titanic", None, 3.161)]:
+    f = next(i for i, judul in enumerate(film) if nama in judul and R[0][i] is None)
+    x2 = kesesuaian_genre(pref, G[f])
+    if manual_x2 is not None:
+        cek(f"Genre x2 {nama}", x2, manual_x2)
+    cek(f"Skor U1 {nama}", skor_akhir([[prediksi_rating(R, 0, f), x2, x3[f]]], w)[0], manual_skor)
 
 print("\nLangkah OBE untuk mencari bobot:")
 for keterangan, M in langkah:

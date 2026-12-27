@@ -18,14 +18,14 @@ Syarat penting dari modul:
 - `algorithms/`: matrix.py, gauss_jordan.py, similarity.py, recommendation.py, eigen.py
 - `app.py`, `preprocessing.py`, `uji_matriks.py`
 - `data/`: data utama 305 pengguna x 4871 film (50.418 rating) dan data kecil 8 x 10 (`matriks_kecil.csv`, `film_kecil.csv`)
-- x1 = prediksi rating dari pengguna serupa (cosine similarity pada film yang sama-sama dinilai), x2 = kesesuaian genre, x3 = popularitas
+- x1 = prediksi rating dari pengguna serupa (cosine similarity pada film yang sama-sama dinilai), x2 = kesesuaian genre (genre yang belum pernah dirating = 2,5, asumsi), x3 = popularitas
 - Bobot w = (0.5, 0.3, 0.2) dari SPL A w = b, dengan det(A) = 35. Film acuan di SPL ini contoh buatan, bukan dari dataset.
 
 ## Cara menjalankan
-    python uji_matriks.py          # harus 14 COCOK
+    python uji_matriks.py          # harus 19 COCOK
     python -m streamlit run app.py
 
-Hasil data kecil untuk U1: Shrek 3.327, LOTR 1 3.265, Titanic 3.161. Kalau angka ini berubah, ada yang salah.
+Hasil data kecil untuk U1: Shrek 3.317, LOTR 1 3.190, Titanic 3.161. Kalau angka ini berubah, ada yang salah.
 
 ## Status (25 Desember 2026)
 - Versi data besar sudah dikirim, belum dikonfirmasi jalan di laptop.
